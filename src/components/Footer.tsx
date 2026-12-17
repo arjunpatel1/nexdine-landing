@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Facebook, Globe, Instagram, Linkedin } from 'lucide-react'
 import Link from 'next/link'
 import Logo from '@/components/Logo'
+import { OFFICES, officeMapsUrl } from '@/lib/config'
 
 const footerGroups = [
   {
@@ -99,6 +100,26 @@ export default function Footer () {
             </div>
           ))}
         </div>
+
+        <section aria-labelledby="footer-branches" className="mt-10 border-t border-border pt-8">
+          <h2 id="footer-branches" className="mb-4 text-sm font-semibold">Our branches</h2>
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3" role="list">
+            {OFFICES.map(office => (
+              <li key={office.city}>
+                <a
+                  href={officeMapsUrl(office.address, office.region)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-sm text-muted-foreground hover:text-foreground"
+                >
+                  <span className="block font-semibold text-foreground">{office.city}</span>
+                  <span className="block">{office.address}</span>
+                  {office.region && <span className="block">{office.region}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <div className="mt-16 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">

@@ -6,7 +6,7 @@ import PageWrapper from '@/components/PageWrapper'
 import { generateBreadcrumbSchema } from '@/lib/schema'
 import { trackContactFormSubmit } from '@/lib/analytics'
 
-import { CONTACT } from '@/lib/config'
+import { CONTACT, OFFICES, officeMapsUrl } from '@/lib/config'
 
 export default function ContactPage () {
 
@@ -78,13 +78,13 @@ export default function ContactPage () {
       sub: 'Mon-Sat, 9am-7pm IST',
       href: `tel:+${CONTACT.phoneRaw}`,
     },
-    {
+    ...OFFICES.map(office => ({
       icon: MapPin,
-      title: 'Visit Us',
-      desc: CONTACT.address,
-      sub: 'Andhra Pradesh, India',
-      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.address)}`,
-    },
+      title: office.city,
+      desc: office.address,
+      sub: office.region,
+      href: officeMapsUrl(office.address, office.region),
+    })),
     {
       icon: Clock,
       title: 'Support Hours',
@@ -240,7 +240,7 @@ export default function ContactPage () {
                     <div>
                       <h3 className="text-lg font-semibold">{item.title}</h3>
                       <p className="text-foreground break-words">{item.desc}</p>
-                      <p className="text-sm text-muted-foreground">{item.sub}</p>
+                      {item.sub && <p className="text-sm text-muted-foreground">{item.sub}</p>}
                     </div>
                   </div>
                 )
